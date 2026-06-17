@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond Cargo-Culting: Reproducibility Reconsidered</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Preconnecting Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cream: '#F3EFE0',      // Solid warm museum-grade cream background
+                        charcoal: '#211F1D',   // Soot black text
+                        slateGray: '#6E6B64',  // Low contrast grey for labels
+                        terracotta: '#9C583B'  // Sparing structural accent
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #F3EFE0;
+            color: #211F1D;
+            font-family: 'Inter', sans-serif;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* 16:10 Presentation frame centered on screen */
+        .slide-frame {
+            width: 100%;
+            max-width: 1100px;
+            height: 100%;
+            max-height: 680px;
+            aspect-ratio: 16/10;
+        }
+
+        /* Stark slide step state transitions */
+        .slide-step {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.15s ease-in-out;
+        }
+        
+        .slide-step.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Custom selection highlight matching the dry earth tone */
+        ::selection {
+            background-color: #9C583B;
+            color: #F3EFE0;
+        }
+
+        /* Specialized print engine styles to export all 18 slides into a single PDF */
+        @media print {
+            @page {
+                size: 1100px 680px; /* Forces exact aspect ratio per slide page */
+                margin: 0;
+            }
+            html, body {
+                background-color: #F3EFE0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            .slide-frame {
+                max-width: none !important;
+                max-height: none !important;
+                width: 1100px !important;
+                height: 680px !important;
+                padding: 2rem !important;
+                box-shadow: none !important;
+            }
+            /* Show all slides, but break them onto separate pages */
+            .slide-step {
+                display: flex !important;
+                opacity: 1 !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                height: 100% !important;
+            }
+            /* Cleanly strip out interactive controls/navigation during print export */
+            .z-20, .mt-4, button, #prev-btn, #next-btn, #slide-indicator, .text-\[9px\] {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen justify-between items-center p-6 md:p-12 select-none">
+
+    <div class="flex-grow flex items-center justify-center w-full">
+        <div class="slide-frame relative flex flex-col justify-between p-4 md:p-8">
+
+            <!-- ================= SLIDE 1: AUSTERE TITLE SLIDE ================= -->
+            <div id="slide-1" class="slide-canvas slide-step active flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="space-y-6">
+                    <h1 class="font-serif text-5xl md:text-6xl font-normal leading-[1.12] text-charcoal tracking-tight">
+                        Beyond Cargo-Culting:<br>
+                        <span class="italic text-terracotta">Reproducibility Reconsidered</span>
+                    </h1>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 2: LEXICOGRAPHICAL DEFINITION ================= -->
+            <div id="slide-2" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-2xl space-y-4">
+                    <h2 class="font-serif text-4xl md:text-5xl font-normal text-charcoal tracking-tight lowercase">
+                        sensational tang
+                    </h2>
+                    <p class="font-mono text-xs text-slateGray tracking-widest flex items-center space-x-3">
+                        <span>/ sen-sey-shuh-nl tang /</span>
+                        <span class="italic font-serif text-sm text-terracotta">noun</span>
+                    </p>
+                    <p class="font-serif text-2xl md:text-3xl text-charcoal/90 leading-relaxed font-light pt-2 border-t border-charcoal/5">
+                        That felt sense of immediacy when something just grabs and compels you.
+                    </p>
+                    <p class="font-mono text-[11px] text-slateGray/70 uppercase tracking-widest pt-3 border-t border-charcoal/5">
+                        <span class="italic font-serif text-xs lowercase text-slateGray">see also</span> 
+                        <span class="text-terracotta font-sans font-normal tracking-normal normal-case ml-1 hover:underline cursor-pointer">Claude Code</span>, 
+                        <span class="text-terracotta font-sans font-normal tracking-normal normal-case hover:underline cursor-pointer">Agentic Harnesses</span>,
+                        <span class="text-terracotta font-sans font-normal tracking-normal normal-case hover:underline cursor-pointer">Side B of Radiohead's <span class="italic">OK Computer</span></span>
+                    </p>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 3: THE PARADOX ================= -->
+            <div id="slide-3" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center my-auto w-full">
+                    <div class="space-y-6">
+                        <p class="font-serif text-3xl md:text-4xl text-charcoal leading-snug">
+                            You couldn’t trust them.<br>
+                            They couldn’t trust themselves.
+                        </p>
+                        <p class="font-sans text-base md:text-lg text-slateGray font-light max-w-md">
+                            ...Yet you couldn't stop using them.
+                        </p>
+                    </div>
+                    
+                    <div class="flex justify-center md:justify-center md:-ml-8">
+                        <div class="max-w-[320px] md:max-w-[380px] w-full border border-charcoal/10 rounded overflow-hidden shadow-sm">
+                            <img
+                                src="absinthe-drinker.png"
+                                alt="absinthe-drinker.png"
+                                class="w-full h-auto object-cover block max-h-[340px] md:max-h-[420px]"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x700/e6e1cd/211f1d?text=absinthe-drinker.png';"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 4: AGENT SPECIMEN #1 ================= -->
+            <div id="slide-4" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="w-full flex flex-col items-center justify-center my-auto">
+                    <div class="max-w-2xl w-full border border-charcoal/5 rounded overflow-hidden">
+                        <img
+                            src="disregarding-instructions.png"
+                            alt="disregarding-instructions.png"
+                            class="w-full h-auto object-contain block"
+                            onerror="this.onerror=null; this.src='https://placehold.co/900x540/1a181d/ffffff?text=disregarding-instructions.png';"
+                        />
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 5: THE SPECIMEN #2 ================= -->
+            <div id="slide-5" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="w-full flex flex-col items-center justify-center my-auto">
+                    <div class="max-w-2xl w-full border border-charcoal/5 rounded overflow-hidden">
+                        <img
+                            src="are-you-bleeping-kidding-me.png"
+                            alt="are-you-bleeping-kidding-me.png"
+                            class="w-full h-auto object-contain block"
+                            onerror="this.onerror=null; this.src='https://placehold.co/900x540/1a181d/ffffff?text=are-you-bleeping-kidding-me.png';"
+                        />
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 6: AGENT SPECIMEN #3 ================= -->
+            <div id="slide-6" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="w-full flex flex-col items-center justify-center my-auto">
+                    <div class="max-w-2xl w-full border border-charcoal/5 rounded overflow-hidden">
+                        <img
+                            src="disaster-artist.png"
+                            alt="disaster-artist.png"
+                            class="w-full h-auto object-contain block"
+                            onerror="this.onerror=null; this.src='https://placehold.co/900x540/1a181d/ffffff?text=disaster-artist.png';"
+                        />
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 6c: TERMINAL IMAGE ================= -->
+            <div id="slide-6c" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="w-full flex flex-col items-center justify-center my-auto">
+                    <div class="max-w-3xl w-full border border-charcoal/5 rounded overflow-hidden">
+                        <img
+                            src="i-am-trying-to-break-your-heart.png"
+                            alt="i-am-trying-to-break-your-heart.png"
+                            class="w-full h-auto object-contain block mx-auto max-h-[580px]"
+                            onerror="this.onerror=null; this.src='https://placehold.co/900x540/1a181d/ffffff?text=i-am-trying-to-break-your-heart.png';"
+                        />
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 6b: DISCIPLINE AND PUNISH ================= -->
+            <div id="slide-6b" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="w-full flex flex-col items-center justify-center my-auto">
+                    <div class="max-w-3xl w-full border border-charcoal/5 rounded overflow-hidden">
+                        <img
+                            src="discipline-and-punish.png"
+                            alt="discipline-and-punish.png"
+                            class="w-full h-auto object-contain block mx-auto max-h-[580px]"
+                            onerror="this.onerror=null; this.src='https://placehold.co/900x540/1a181d/ffffff?text=discipline-and-punish.png';"
+                        />
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 7: AUTOTELIC ISOLATION ================= -->
+            <div id="slide-7" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-4xl space-y-6">
+                    <span class="font-mono text-xs tracking-[0.15em] text-slateGray block uppercase mb-2">A New Lens on Isolation</span>
+                    <p class="font-serif text-3xl md:text-4xl text-charcoal leading-snug">
+                        When it's humans, isolation is just the means;<br>
+                        reproducibility is the ultimate end.
+                    </p>
+                    <p class="font-serif text-3xl md:text-4xl text-charcoal leading-snug">
+                        But with agents, isolation is both means and end;<br>
+                        Reproducibility is just a nice-to-have-surplus.
+                    </p>
+                    <p class="font-sans text-lg text-slateGray font-light max-w-3xl pt-2">
+                        It's <span class="italic font-serif text-xl text-terracotta">autotelic</span>: the jail isn't merely incidental to the design; it <span class="italic">is</span> the design.
+                    </p>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 8: THE MECHANISM VS THE TRUST MODEL ================= -->
+            <div id="slide-8" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-3xl space-y-8">
+                    <p class="font-serif text-3xl md:text-[32px] text-charcoal leading-relaxed font-light">
+                        Put an AI agent inside a dev container and we “jail” it.
+                    </p>
+                    <p class="font-serif text-3xl md:text-[32px] text-charcoal leading-relaxed font-light">
+                        Put a human engineer inside the same container and we "improve the developer experience."
+                    </p>
+                    <p class="font-serif text-3xl md:text-[32px] text-charcoal leading-relaxed font-light">
+                        The mechanism doesn’t change. Just the trust model.
+                    </p>
+                    <p class="font-sans text-base text-slateGray font-light max-w-3xl pt-4">
+                        A comfortable, minimum-security, white-collar jail with user-configured bind-mounts, network<br class="hidden md:inline">
+                        access, and integration with one's preferred editor or IDE. But still, withal, a jail.
+                    </p>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 9: THE SPLIT VOCABULARY ================= -->
+            <div id="slide-9" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-3xl space-y-8 my-auto w-full text-center mx-auto">
+                    <div class="space-y-3 font-serif text-3xl md:text-4xl text-charcoal tracking-tight font-light">
+                        <p>“Containment”</p>
+                        <p>“Blast radius”</p>
+                        <p>“Quarantine”</p>
+                        <p>“Trust boundary”</p>
+                        <p>“Cordon sanitaire”</p>
+                    </div>
+                    <div class="pt-6 max-w-3xl mx-auto"> 
+                        <p class="font-serif text-lg text-slateGray leading-relaxed italic">
+                            These are epidemiological concepts projected onto software engineering.
+                        </p>
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 10b: THE COWSAY PERQUISITES ================= -->
+            <div id="slide-10b" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-4xl w-full space-y-8 my-auto">
+                    <!-- Elegant split row header -->
+                    <p class="font-serif text-3xl md:text-4xl text-charcoal leading-snug font-light">
+                        As humans we relinquish the perquisites<br>
+                        and affordances that make us human.
+                    </p>
+                    
+                    <!-- Content grid aligned perfectly at the top starting baseline -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pt-2">
+                        <div class="md:col-span-7 space-y-4 font-sans text-base md:text-lg text-slateGray font-light">
+                            <p>Our shell. Our dotfiles. Our aliases.</p>
+                            <p>Our history. Our credentials. Our habitat.</p>
+                            <p>Our tools. Scripts. Apps. Data.</p>
+                            <p>Our muscle memory. Rituals. Idiosyncrasies.</p>
+                        </div>
+                        
+                        <div class="md:col-span-5 flex justify-center md:justify-end">
+                            <pre class="font-mono text-[11px] md:text-xs leading-none text-charcoal/80 bg-charcoal/[0.03] p-6 rounded border border-charcoal/5 select-all overflow-x-auto w-full max-w-sm">
+ _______________________________
+&lt; The us-ness that makes us us. &gt;
+ -------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 10: TA PRAGMATA AND TA ANTHROPINA ================= -->
+            <div id="slide-10" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-3xl space-y-8 w-full">
+                    <p class="font-serif text-4xl text-charcoal leading-snug">
+                        τὰ πράγματα and τὰ ἀνθρώπινα
+                    </p>
+                    <p class="font-sans text-lg text-slateGray font-light leading-relaxed max-w-3xl"> 
+                        Engineering is always a compromise. Not just with physical constraints <span class="italic font-serif">(the concrete things)</span>, but with human values, priorities, practices, and institutions <span class="italic font-serif">(the human things)</span>.
+                    </p>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 11: THE CRITICAL QUESTION ================= -->
+            <div id="slide-11" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-4xl space-y-12">
+                    <div class="space-y-4">
+                        <span class="font-mono text-base tracking-[0.1em] text-slateGray">Isolation and Cargo-Culting</span>
+                        <p class="font-serif text-lg md:text-xl text-slateGray leading-relaxed font-light max-w-3xl">
+                            Thesis: We accept strict isolation as the <span class="italic">sine qua non</span> for reproducibility because<br class="hidden md:inline">
+                            containers have become the de facto units for shipping / running software.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h2 class="font-serif text-3xl md:text-4xl font-normal leading-tight text-terracotta italic whitespace-nowrap">
+                            “How much isolation does this use case actually need?"
+                        </h2>
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 11b: TRANSITION SLIDE ================= -->
+            <div id="slide-11b" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-3xl space-y-8">
+                    <p class="font-serif text-3xl md:text-4xl text-charcoal leading-relaxed font-light">
+                        If containers were the only way we could ensure reproducibility, this would all be moot.
+                    </p>
+                    <p class="font-serif text-3xl md:text-4xl text-terracotta italic">
+                        But they’re not.
+                    </p>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 12: DECLARED ENVIRONMENTS ================= -->
+            <div id="slide-12" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-3xl space-y-8 w-full">
+                    <div class="space-y-3">
+                        <span class="font-mono text-base tracking-[0.1em] text-slateGray block">A Modest Proposal</span>
+                        <p class="font-serif text-4xl font-normal leading-tight text-charcoal tracking-tight">
+                            Declared, graph-backed environments.
+                        </p>
+                    </div>
+                    
+                    <p class="font-serif text-3xl md:text-4xl text-terracotta tracking-wide">
+                        Nix. GNU Guix. Flox.
+                    </p>
+                    
+                    <p class="font-sans text-lg text-slateGray font-light max-w-3xl leading-relaxed pt-2"> 
+                        A recipe for exactly reproducing an environment at any time,<br class="hidden md:inline"> in any place, on your own hardware ... or anyone else's.
+                    </p>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 12b: HOW THEY WORK ================= -->
+            <div id="slide-12b" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-4xl w-full space-y-6">
+                    <h2 class="font-serif text-3xl font-normal text-charcoal tracking-tight">
+                        How They Work
+                    </h2>
+                    
+                    <!-- Diagram Space -->
+                    <div class="w-full flex justify-center py-2">
+                        <div class="w-full max-w-2xl h-48 border border-charcoal/10 rounded flex items-center justify-center bg-charcoal/[0.01] overflow-hidden relative shadow-sm">
+                            <!-- Elegant abstract input-addressed graph diagram (inline SVG) -->
+                            <svg class="w-full h-full max-h-40 p-4" viewBox="0 0 600 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <!-- Blueprint Dot Pattern -->
+                                    <pattern id="grid-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                                        <circle cx="1.5" cy="1.5" r="1" fill="#211F1D" fill-opacity="0.06"/>
+                                    </pattern>
+                                    <!-- Flow Line Animation -->
+                                    <style>
+                                        @keyframes flowLeftToRight {
+                                            to {
+                                                stroke-dashoffset: -16;
+                                            }
+                                        }
+                                        .animated-flow {
+                                            stroke-dasharray: 6, 4;
+                                            animation: flowLeftToRight 1.5s linear infinite;
+                                        }
+                                        .pulse-circle {
+                                            animation: circlePulse 3s ease-in-out infinite alternate;
+                                        }
+                                        @keyframes circlePulse {
+                                            0% { r: 18; opacity: 0.7; }
+                                            100% { r: 21; opacity: 0.3; }
+                                        }
+                                    </style>
+                                </defs>
+                                
+                                <!-- Background Grid -->
+                                <rect width="100%" height="100%" fill="url(#grid-dots)" />
+
+                                <!-- ================= INPUTS (Left) ================= -->
+                                <!-- Input 1: flake.nix -->
+                                <rect x="20" y="20" width="125" height="38" rx="4" fill="#F3EFE0" stroke="#6E6B64" stroke-width="1" />
+                                <text x="32" y="38" fill="#211F1D" font-family="JetBrains Mono, monospace" font-size="9" font-weight="bold">flake.nix</text>
+                                <text x="32" y="49" fill="#6E6B64" font-family="Inter, sans-serif" font-size="8">Declared Packages</text>
+                                <!-- Left indicator dot -->
+                                <circle cx="28" cy="41" r="2" fill="#9C583B" />
+
+                                <!-- Input 2: flake.lock -->
+                                <rect x="20" y="72" width="125" height="38" rx="4" fill="#F3EFE0" stroke="#6E6B64" stroke-width="1" />
+                                <text x="32" y="90" fill="#211F1D" font-family="JetBrains Mono, monospace" font-size="9" font-weight="bold">flake.lock</text>
+                                <text x="32" y="101" fill="#6E6B64" font-family="Inter, sans-serif" font-size="8">Pinned Hashes</text>
+                                <!-- Left indicator dot -->
+                                <circle cx="28" cy="93" r="2" fill="#6E6B64" />
+
+                                <!-- ================= CONNECTORS (Left to Middle) ================= -->
+                                <!-- Top Connection Line -->
+                                <path d="M 145 39 C 190 39, 190 65, 222 65" stroke="#6E6B64" stroke-width="1" class="animated-flow" stroke-linecap="round"/>
+                                
+                                <!-- Bottom Connection Line -->
+                                <path d="M 145 91 C 190 91, 190 65, 222 65" stroke="#6E6B64" stroke-width="1" class="animated-flow" stroke-linecap="round"/>
+
+                                <!-- ================= CRYPTO HASH ENGINE (Middle) ================= -->
+                                <!-- Outer pulsing aura -->
+                                <circle cx="245" cy="65" r="20" fill="none" stroke="#9C583B" stroke-width="1" class="pulse-circle" />
+                                <!-- Main Hash Circle -->
+                                <circle cx="245" cy="65" r="22" fill="#F3EFE0" stroke="#9C583B" stroke-width="1.5" />
+                                <!-- Inner technical ring -->
+                                <circle cx="245" cy="65" r="16" fill="none" stroke="#6E6B64" stroke-dasharray="2 2" />
+                                <text x="245" y="62" fill="#9C583B" font-family="JetBrains Mono, monospace" font-size="9" font-weight="bold" text-anchor="middle">SHA256</text>
+                                <text x="245" y="71" fill="#6E6B64" font-family="JetBrains Mono, monospace" font-size="6" text-anchor="middle">evaluate</text>
+
+                                <!-- ================= CONNECTORS (Middle to Right) ================= -->
+                                <!-- Hash Output Line -->
+                                <path d="M 267 65 L 350 65" stroke="#9C583B" stroke-width="1.5" class="animated-flow" />
+                                <polygon points="350,65 344,61 344,69" fill="#9C583B" />
+
+                                <!-- ================= IMMUTABLE STORE PATH (Right) ================= -->
+                                <!-- Container -->
+                                <rect x="360" y="24" width="220" height="76" rx="4" fill="#211F1D" stroke="#211F1D" stroke-width="1" />
+                                <!-- Shell decoration/terminal head -->
+                                <rect x="360" y="24" width="220" height="18" rx="4" fill="#2d2a27" />
+                                <!-- Window controls dots -->
+                                <circle cx="372" cy="33" r="2.5" fill="#9C583B" />
+                                <circle cx="380" cy="33" r="2.5" fill="#6E6B64" />
+                                <circle cx="388" cy="33" r="2.5" fill="#6E6B64" fill-opacity="0.3" />
+                                <text x="570" y="36" fill="#6E6B64" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="end">store-v1</text>
+                                
+                                <!-- Store output path text -->
+                                <text x="372" y="58" fill="#F3EFE0" font-family="JetBrains Mono, monospace" font-size="8.5">/nix/store/a8f93c...-env/</text>
+                                <text x="372" y="71" fill="#9C583B" font-family="JetBrains Mono, monospace" font-size="8">├── bin/python3</text>
+                                <text x="372" y="83" fill="#6E6B64" font-family="JetBrains Mono, monospace" font-size="8">└── lib/node_modules/</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <p class="font-sans text-base text-slateGray font-light leading-relaxed max-w-3xl">
+                        Graph-backed environments are input-addressed. Output paths are cryptographically generated from<br class="hidden md:inline">
+                        declared inputs. realizing the environment writes to that hashed path; running it reads from that path.
+                    </p>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 13: THE SAME ENVIRONMENT, TWO TRUST BOUNDARIES ================= -->
+            <div id="slide-13" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-4xl space-y-8 my-auto w-full">
+                    <div class="space-y-1">
+                        <h2 class="font-serif text-3xl font-normal text-charcoal tracking-tight">
+                            The Same Environment, Two Trust Boundaries
+                        </h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 pt-6 border-t border-charcoal/10">
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-xl text-charcoal font-normal">The Human (on Host)</h3>
+                            <p class="font-sans text-sm text-slateGray leading-relaxed font-light">
+                                Works natively on their own machine. Accesses their own shell, editor, filesystem, credentials, and hardware. Revels in their own deeply ingrained habits. Gets to be who they are.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-xl text-charcoal font-normal">The Agent (in Jail)</h3>
+                            <p class="font-sans text-sm text-slateGray leading-relaxed font-light">
+                                Isolated in a containerized sidecar on the same system. Can work on the same project, using the same runtime. Can easily install all the dependencies it needs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-charcoal/5 space-y-6">
+                        <p class="font-serif text-lg md:text-xl text-charcoal/90 leading-relaxed font-light">
+                            Both work in exactly the same declared environment. What you ship and share isn't a<br class="hidden md:inline"> container image; it is a git repo, co-located with its declarative environment recipe.
+                        </p>
+                    </div>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 14: CORE THESIS ================= -->
+            <div id="slide-14" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-4xl space-y-6 w-full">
+                    <p class="font-serif text-4xl md:text-5xl font-normal text-charcoal leading-tight tracking-tight">
+                        Reproducibility and isolation are correlated. <span class="text-terracotta italic ml-2">They are not identical.</span>
+                    </p>
+                    <p class="font-sans text-lg text-slateGray font-light max-w-3xl leading-relaxed"> 
+                        Isolation can help control inputs. But strict reproducibility is a function of being able to deterministically declare, pin, and materialize inputs across <span class="whitespace-nowrap">space + time.</span>
+                    </p>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+            <!-- ================= SLIDE 15: THE FAILURE OF NERVE (FINAL SLIDE) ================= -->
+            <div id="slide-15" class="slide-canvas slide-step flex-col justify-between h-full w-full">
+                <div></div> <!-- Top balance spacer -->
+
+                <div class="max-w-3xl space-y-6 my-auto mx-auto text-center">
+                    <p class="font-serif text-xl md:text-2xl text-charcoal/95 leading-relaxed font-light">
+                        “There is a change in the whole relation of the [engineer] to the world about [them]. The new quality … is hard to describe. It is a rise of asceticism, of mysticism, in a sense, of pessimism; a loss of self-confidence, of hope in this life and of faith in normal human effort: a despair of patient inquiry, a cry for infallible revelation.
+                    </p>
+                    
+                    <p class="font-serif text-2xl md:text-3xl text-terracotta italic leading-tight pt-2">
+                        ...[A] failure of nerve.”
+                    </p>
+                    
+                    <p class="font-serif text-xs text-slateGray/80 pt-6 border-t border-charcoal/10 inline-block w-full">
+                        Gilbert Murray, <span class="italic">Five Stages of Greek Religion</span>, p. 123
+                    </p>
+                </div>
+
+                <div></div> <!-- Silent bottom spacer -->
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SLIDE CONTROLS -->
+    <div class="mt-4 flex flex-col items-center space-y-3 z-20">
+        <div class="flex items-center space-x-12">
+            <button id="prev-btn" class="font-mono text-xs uppercase tracking-[0.2em] text-charcoal hover:text-terracotta transition-colors py-2 px-4 focus:outline-none">
+                &larr; Prev
+            </button>
+            <span class="font-mono text-xs text-slateGray" id="slide-indicator">Slide 1 of 19</span>
+            <button id="next-btn" class="font-mono text-xs uppercase tracking-[0.2em] text-charcoal hover:text-terracotta transition-colors py-2 px-4 focus:outline-none">
+                Next &rarr;
+            </button>
+        </div>
+        <div class="text-[9px] font-mono text-slateGray/80 tracking-[0.25em] uppercase">
+            [ Keyboard Arrow keys supported ]
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide-step');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const indicator = document.getElementById('slide-indicator');
+        let currentSlide = 0;
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            indicator.innerText = `Slide ${currentSlide + 1} of ${slides.length}`;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            } else if (e.key === 'ArrowRight' && currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        });
+
+        // Touch swipe support for smooth mobile interaction
+        let touchstartX = 0;
+        let touchendX = 0;
+        
+        document.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, {passive: true});
+
+        function handleSwipe() {
+            if (touchendX < touchstartX - 50 && currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+            if (touchendX > touchstartX + 50 && currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+    </script>
+</body>
+</html>
